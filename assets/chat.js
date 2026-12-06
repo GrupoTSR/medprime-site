@@ -220,7 +220,7 @@
 
   /* ---------- Fluxo de agendamento ---------- */
   var PORTES = ["Até 5 profissionais", "6 a 15 profissionais", "16 a 40 profissionais", "Mais de 40 profissionais", "Rede com várias unidades"];
-  var INTERESSES = ["Telefonia com IA", "Gestão completa da clínica", "WhatsApp integrado (API oficial da Meta)", "Controle das ligações", "Tickets de pendências (em breve)", "Agenda e fila", "Site da clínica integrado", "Prontuário, exames e laudos", "Convênios e TISS", "Financeiro e caixa", "Ambiente de teste grátis"];
+  var INTERESSES = ["Telefonia com IA", "Gestão completa da clínica", "WhatsApp integrado (API oficial da Meta)", "Controle das ligações", "Tickets de pendências (em breve)", "Portal do parceiro", "Chat interno da equipe", "Agenda e fila", "Site da clínica integrado", "Prontuário, exames e laudos", "Convênios e TISS", "Financeiro e caixa", "Ambiente de teste grátis"];
   var PERIODOS = [
     { label: "Manhã (08h às 12h)", value: "manha" },
     { label: "Tarde (13h às 18h)", value: "tarde" },

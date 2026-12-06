@@ -177,11 +177,11 @@
       sugestoes: ["Quais recursos?", "Agendar contato"]
     },
     {
-      id: "estoque", label: "Estoque",
-      frases: ["controle de estoque", "gestao de estoque"],
-      chaves: ["estoque", "estoques", "insumos", "insumo", "materiais", "almoxarifado", "inventario", "produtos"],
-      resposta: "Sim, o Med Prime tem controle de estoque da clínica no mesmo sistema da operação, junto dos demais módulos de gestão. Os detalhes do módulo a equipe mostra na demonstração.",
-      sugestoes: ["Relatórios", "Agendar contato"]
+      id: "estoque", label: "Equipamentos",
+      frases: ["controle de estoque", "gestao de estoque", "controle de equipamentos", "gestao de equipamentos", "cadastro de equipamentos"],
+      chaves: ["estoque", "estoques", "insumos", "insumo", "materiais", "almoxarifado", "inventario", "produtos", "equipamento", "equipamentos", "manutencao"],
+      resposta: "O Med Prime tem controle de equipamentos da clínica no mesmo sistema da operação: cadastro por tipo, unidade e número de série, registro de uso no atendimento, devolução e solicitação de manutenção. Se a sua dúvida for sobre estoque de insumos, a equipe confirma na demonstração o que já está disponível.",
+      sugestoes: ["Quais recursos?", "Agendar contato"]
     },
     {
       id: "relatorios", label: "Relatórios",
@@ -201,14 +201,14 @@
       id: "whatsapp_paciente", label: "WhatsApp integrado",
       frases: ["atendimento por whatsapp", "whatsapp com paciente", "whatsapp do paciente", "whatsapp da clinica", "atende no whatsapp", "atende pelo whatsapp", "whatsapp integrado", "whatsapp no sistema", "whatsapp dentro do sistema", "api da meta", "api oficial", "api do whatsapp", "whatsapp business", "whatsap business", "business api", "whatsapp api", "whatsap api", "whatsapp oficial", "cloud api", "conversas no sistema", "respostas prontas", "varios atendentes", "transferir conversa"],
       chaves: ["whatsapp", "whats", "zap", "wpp", "zapzap", "mensagem", "mensagens", "meta", "conversa", "conversas", "templates"],
-      resposta: "O Med Prime tem o WhatsApp integrado ao sistema pela API oficial da Meta (WhatsApp Business Platform). Na prática:\n• As conversas são enviadas e recebidas dentro do Med Prime, em tempo real, com envio de imagens e documentos.\n• Cada conversa fica ligada à ficha do paciente (encontrada por nome, prontuário, CPF ou telefone).\n• O atendimento é em equipe: fila de conversas aguardando, minhas e todas; o atendente assume, transfere para um colega, devolve para a fila e finaliza com observação.\n• Há respostas prontas, mensagem de despedida e modelos de mensagem aprovados pela Meta.\n• O assistente de IA pode atender primeiro e, quando precisa de uma pessoa, a conversa entra na fila da equipe.\n• O supervisor acompanha as conversas e o tempo de espera até a primeira resposta.\nSe quiser falar com a equipe da Med Prime pelo WhatsApp agora, é só tocar em \"Falar no WhatsApp\".",
+      resposta: "O Med Prime tem o WhatsApp integrado ao sistema pela API oficial da Meta (WhatsApp Business Platform). Na prática:\n• As conversas são enviadas e recebidas dentro do Med Prime, em tempo real, com envio de imagens, documentos, áudio e vídeo.\n• Cada conversa fica ligada à ficha do paciente (encontrada por nome, prontuário, CPF ou telefone).\n• O atendimento é em equipe: fila de conversas aguardando, minhas e todas; o atendente assume, transfere para um colega, devolve para a fila e finaliza com observação.\n• Há respostas prontas, mensagem de despedida e modelos de mensagem aprovados pela Meta.\n• O assistente de IA pode atender primeiro e, quando precisa de uma pessoa, a conversa entra na fila da equipe.\n• O supervisor acompanha as conversas e o tempo de espera até a primeira resposta.\nSe quiser falar com a equipe da Med Prime pelo WhatsApp agora, é só tocar em \"Falar no WhatsApp\".",
       sugestoes: ["Controle das ligações", "Sistema de tickets", "Falar no WhatsApp"]
     },
     {
       id: "ligacoes_controle", label: "Controle das ligações",
       frases: ["controle das ligacoes", "controle de ligacoes", "controle de chamadas", "controlar as ligacoes", "controlar ligacoes", "historico de ligacoes", "historico das ligacoes", "historico de chamadas", "registro das ligacoes", "registro de ligacoes", "ligacoes dentro do sistema", "ligacoes no sistema", "ligacoes registradas", "fila de retorno", "fila de retornos", "retorno de ligacao", "retornar ligacao", "retornar as ligacoes", "ligacoes perdidas", "ver as ligacoes", "gravacao da ligacao", "gravacao das ligacoes", "transcricao da ligacao", "transcricao das ligacoes", "dashboard de ligacoes", "ligacao do paciente"],
       chaves: ["gravacao", "gravacoes", "transcricao", "transcricoes", "retornos", "dashboard", "historico", "ligacoes"],
-      resposta: "O Med Prime tem o controle das ligações dentro do sistema. Cada ligação atendida pela telefonia com IA fica registrada:\n• Histórico das ligações, com transcrição da conversa e gravação do áudio.\n• Ligação vinculada ao paciente (encontrado pelo telefone) e ao agendamento que saiu dela, ou ao que foi desmarcado.\n• Fila de retornos: o atendente pega a ligação para si, retorna ao paciente e registra o resultado (agendou, não atendeu, aguardando no WhatsApp, resolvido sem agendar, desmarcou ou sem necessidade). Para encerrar, descreve o que aconteceu.\n• Limite de ligações abertas por atendente e meta diária.\n• Dashboard: ligações por dia, horários de pico, motivos, resultados, tempo médio e retornos da equipe.",
+      resposta: "O Med Prime tem o controle das ligações dentro do sistema. Cada ligação atendida pela telefonia com IA fica registrada:\n• Histórico das ligações, com transcrição da conversa e gravação do áudio (disponível por 7 dias).\n• Ligação vinculada ao paciente (encontrado pelo telefone) e ao agendamento que saiu dela, ou ao que foi desmarcado.\n• Fila de retornos: o atendente pega a ligação para si, retorna ao paciente e registra o resultado (agendou, não atendeu, aguardando no WhatsApp, resolvido sem agendar, desmarcou ou sem necessidade). Para encerrar, descreve o que aconteceu.\n• Limite de ligações abertas por atendente e meta diária.\n• Dashboard: ligações por dia, horários de pico, motivos, resultados, tempo médio e retornos da equipe.",
       sugestoes: ["Como funciona a telefonia IA?", "WhatsApp integrado", "Sistema de tickets", "Agendar contato"]
     },
     {
@@ -261,10 +261,24 @@
       sugestoes: ["Site da clínica", "Fila e painel", "Agendar contato"]
     },
     {
+      id: "parceiros", label: "Portal do parceiro",
+      frases: ["portal do parceiro", "portal de parceiros", "clinica parceira", "clinicas parceiras", "medico parceiro", "parceiro agendar", "parceiro marcar", "acesso do parceiro"],
+      chaves: ["parceiro", "parceiros", "parceira", "parceiras"],
+      resposta: "Sim. O Med Prime tem um portal do parceiro: clínicas e profissionais parceiros cadastram pacientes, marcam, remarcam ou cancelam horários na agenda, consultam a tabela de preço e acompanham os agendamentos.",
+      sugestoes: ["Agendamento online", "Quais recursos?", "Agendar contato"]
+    },
+    {
+      id: "chat_interno", label: "Chat interno da equipe",
+      frases: ["chat interno", "chat da equipe", "chat entre funcionarios", "mensagem interna", "mensagem entre funcionarios", "conversa interna da equipe", "conversa entre funcionarios", "os funcionarios conversam no sistema", "funcionarios conversam no sistema", "conversam no sistema"],
+      chaves: ["interno"],
+      resposta: "Sim. O Med Prime tem um chat interno da equipe: os funcionários conversam dentro do próprio sistema, com envio de texto e imagem, sem sair da operação.",
+      sugestoes: ["WhatsApp integrado", "Quais recursos?", "Agendar contato"]
+    },
+    {
       id: "recursos", label: "Recursos",
       frases: ["o que o sistema faz", "o que faz", "quais recursos", "quais modulos", "quais funcionalidades", "o que tem", "como funciona o sistema", "o que e o med prime"],
       chaves: ["recursos", "recurso", "modulos", "modulo", "funcionalidades", "funcionalidade", "funcoes", "ferramentas", "faz", "oferece", "software"],
-      resposta: "O Med Prime reúne, no mesmo sistema:\n• Telefonia com IA (24h, todos os dias), integrada à agenda\n• Controle das ligações dentro do sistema: histórico, transcrição, fila de retornos e dashboard\n• WhatsApp integrado pela API oficial da Meta, com atendimento em equipe\n• Sistema de tickets para pendências com pacientes e internas (em breve)\n• Agendas e unidades\n• Fila, painel, totem e telão\n• Pacientes e prontuário eletrônico\n• Exames e laudos digitais assinados (Orthanc/DICOM)\n• Portal do paciente\n• Site da clínica integrado: agendamento online e assistente de IA que abre a ficha\n• Convênios, guias TISS e tabelas de preço\n• Caixa, fechamentos, tesouraria e notas fiscais\n• Repasse médico\n• Equipe e permissões\n• Estoque\n• Relatórios gerais\n• Recursos de LGPD\nQuer que eu explique algum deles?",
+      resposta: "O Med Prime reúne, no mesmo sistema:\n• Telefonia com IA (24h, todos os dias), integrada à agenda\n• Controle das ligações dentro do sistema: histórico, transcrição, fila de retornos e dashboard\n• WhatsApp integrado pela API oficial da Meta, com atendimento em equipe\n• Sistema de tickets para pendências com pacientes e internas (em breve)\n• Agendas e unidades\n• Fila, painel, totem e telão\n• Pacientes e prontuário eletrônico\n• Exames e laudos digitais assinados (Orthanc/DICOM)\n• Portal do paciente\n• Site da clínica integrado: agendamento online e assistente de IA que abre a ficha\n• Convênios, guias TISS e tabelas de preço\n• Caixa, fechamentos, tesouraria e notas fiscais\n• Repasse médico\n• Equipe e permissões\n• Equipamentos (tipo, série, uso no atendimento e manutenção)\n• Portal do parceiro\n• Chat interno da equipe\n• Relatórios gerais\n• Recursos de LGPD\nQuer que eu explique algum deles?",
       sugestoes: ["Como funciona a telefonia IA?", "Prontuário", "Convênios e TISS", "Agendar contato"]
     },
     {
