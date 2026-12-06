@@ -1,0 +1,39 @@
+# Med Prime
+
+> Med Prime é um software de gestão para clínicas de médio e grande porte no Brasil, desenvolvido pela Med Prime. Reúne agenda, fila, prontuário, exames e laudos digitais, convênios e guias TISS, caixa e repasse médico, com telefonia por IA integrada à agenda, WhatsApp oficial da Meta dentro do sistema e controle das ligações. Já está em funcionamento em operação real. Há ambiente de teste sem custo; o preço é sob consulta pelo WhatsApp (11) 97976-0006.
+
+Fatos importantes:
+- Público: clínicas médicas de médio e grande porte, centros de diagnóstico e redes com mais de uma unidade, no Brasil.
+- Diferenciais: bot de telefone com IA integrado à agenda (atende 24 horas, todos os dias) e WhatsApp oficial da Meta (WhatsApp Business Platform) no próprio sistema, com conversa ligada à ficha do paciente.
+- Teste: ambiente de teste sem custo, solicitado pelo WhatsApp.
+- Implantação: em até 30 dias. Migração dos dados do sistema antigo: sem custo.
+- Preço: sob consulta pelo WhatsApp (11) 97976-0006, conforme porte, unidades e módulos.
+- Em breve (ainda em desenvolvimento): sistema de tickets para pendências com pacientes e da parte interna.
+
+## Páginas principais
+
+- [Página inicial](https://medprime.ia.br/): apresentação, módulos, telas do sistema, perguntas frequentes e contato.
+- [Módulos](https://medprime.ia.br/#modulos): lista completa dos módulos do sistema.
+- [Telas do sistema](https://medprime.ia.br/#sistema): imagens reais com dados ocultados.
+- [Telefonia com IA](https://medprime.ia.br/#telefonia): como o bot de telefone funciona.
+- [Central de atendimento](https://medprime.ia.br/#atendimento): WhatsApp oficial, controle das ligações e tickets (em breve).
+- [Perguntas frequentes](https://medprime.ia.br/#faq)
+- [Solicitar ambiente de teste](https://medprime.ia.br/#contato)
+
+## Guias
+
+- [Melhor sistema para clínica médica de médio e grande porte: o que avaliar](https://medprime.ia.br/guias/melhor-sistema-clinica-medico-medio-grande-porte/): Não existe um sistema melhor para todas as clínicas. Veja os critérios que importam para clínicas médicas de médio e grande porte e onde o Med Prime se encaixa.
+- [Sistema para clínica com atendimento telefônico por IA](https://medprime.ia.br/guias/sistema-clinica-atendimento-telefonico-ia/): Como funciona um sistema de clínica com bot de telefone por IA integrado à agenda: o que ele faz, como registra ligações e o que continua com a recepção.
+- [Sistema de clínica com WhatsApp oficial integrado](https://medprime.ia.br/guias/sistema-clinica-whatsapp-oficial-meta/): O que muda quando o WhatsApp da clínica usa a API oficial da Meta dentro do sistema: conversas ligadas à ficha do paciente, atendimento em equipe, modelos aprovados e painel do supervisor.
+- [Como escolher um software de gestão para clínica](https://medprime.ia.br/guias/como-escolher-software-gestao-clinica/): Guia prático para escolher um software de gestão para clínica: o que mapear, módulos essenciais, perguntas para o fornecedor, teste, implantação e migração de dados.
+- [Sistema de clínica com guias TISS e gestão de convênios](https://medprime.ia.br/guias/sistema-clinica-guias-tiss-convenios/): O que procurar em um sistema de clínica para convênios e guias TISS: cadastro de convênios, tabelas de preço, guias de consulta e SP/SADT e acompanhamento de faturas.
+- [Sistema para rede de clínicas com várias unidades](https://medprime.ia.br/guias/sistema-clinica-multiunidade-caixa-repasse/): O que um sistema precisa ter para clínicas com mais de uma unidade: agendas por local, caixa por unidade, tesouraria separada, permissões por papel e repasse médico.
+
+## Contato
+
+- WhatsApp: (11) 97976-0006 — https://wa.me/5511979760006
+
+## Opcional
+
+- [llms-full.txt](https://medprime.ia.br/llms-full.txt): versão completa em texto.
+- [sitemap.xml](https://medprime.ia.br/sitemap.xml)
