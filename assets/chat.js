@@ -3,8 +3,8 @@
  * Responde dúvidas, explica o sistema, agenda um contato e encaminha para o WhatsApp.
  * Sem dependências externas, sem rastreamento, sem cookies. Requer assets/chat-engine.js.
  *
- * Para ligar um LLM real no futuro, defina AI_ENDPOINT (um proxy serverless que guarda a
- * chave da API). Pode ser aqui ou antes deste script:
+ * Perguntas abertas digitadas pelo visitante vão para AI_ENDPOINT (proxy serverless na Vercel que
+ * guarda a chave da API do Google Gemini; a chave nunca fica no navegador). Pode ser aqui ou antes deste script:
  *   <script>window.MEDPRIME_CHAT_CONFIG = { AI_ENDPOINT: "https://.../chat" };</script>
  * Contrato: POST JSON { message, history:[{role,text}], page } -> JSON { reply, suggestions? }.
  * Em qualquer erro ou demora, o assistente volta ao motor local.
@@ -13,8 +13,8 @@
   "use strict";
 
   var CONFIG = {
-    AI_ENDPOINT: null,
-    AI_TIMEOUT_MS: 9000,
+    AI_ENDPOINT: "https://medprime-chat.vercel.app/api/chat",
+    AI_TIMEOUT_MS: 12000,
     BOT_NAME: "Assistente Med Prime"
   };
   var over = window.MEDPRIME_CHAT_CONFIG || {};
@@ -64,8 +64,9 @@
         '<button type="submit" class="mpc-send" aria-label="Enviar mensagem">' + ICON.send + '</button>' +
       '</form>' +
       '<p id="mpc-err" class="mpc-err" role="alert"></p>' +
-      '<div class="mpc-bar"><span>Assistente automático. Sem cadastro.</span>' +
+      '<div class="mpc-bar"><span>Assistente automático. Sem cadastro. Não envie dados de pacientes.</span>' +
         '<button type="button" class="mpc-wa-link" data-mpc="wa">' + ICON.wa + 'Falar no WhatsApp</button></div>' +
+      '<p class="mpc-ai-note">Perguntas digitadas no chat são processadas pelo Google Gemini para gerar as respostas. Não compartilhe dados pessoais ou de saúde.</p>' +
     '</div>';
   root.appendChild(launcher);
   root.appendChild(panel);
@@ -76,7 +77,7 @@
   var errBox = panel.querySelector(".mpc-err");
 
   /* ---------- Estado ---------- */
-  var S = { iniciado: false, historico: [], temas: [], ultimaPergunta: "", fluxo: null, ocupado: false, ultimoAgendamento: null };
+  var S = { iniciado: false, historico: [], temas: [], ultimaPergunta: "", fluxo: null, ocupado: false, ultimoAgendamento: null, hia: [] };
 
   function addTema(label) { if (label && S.temas.indexOf(label) === -1) S.temas.push(label); }
 
@@ -167,7 +168,7 @@
     try {
       var r = await fetch(CONFIG.AI_ENDPOINT, {
         method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: texto, history: S.historico.slice(-12), page: location.href }),
+        body: JSON.stringify({ message: texto, history: S.hia.slice(-20), page: location.pathname }),
         signal: ctrl ? ctrl.signal : undefined
       });
       if (!r.ok) return null;
@@ -177,7 +178,12 @@
     finally { if (timer) clearTimeout(timer); }
   }
 
-  async function responderPergunta(texto) {
+  /* Não envia à IA textos que parecem conter dados pessoais (telefone, CPF, e-mail). */
+  function pareceDadoPessoal(t) {
+    return /\d[\d\s().-]{7,}\d/.test(t) || /[^\s@]+@[^\s@]+\.[^\s@]+/.test(t);
+  }
+
+  async function responderPergunta(texto, viaChip) {
     var local = E.responder(texto);
     if (local.acao === "agendar") { addTema("Agendar contato"); return iniciarAgendamento(); }
     if (local.acao === "whatsapp") return handoff();
@@ -185,15 +191,20 @@
     if (local.label && local.intent !== "saudacao" && local.intent !== "agradecimento") addTema(local.label);
     if (local.extra) { var ex = E.INTENTS.filter(function (i) { return i.id === local.extra; })[0]; if (ex) addTema(ex.label); }
 
-    if (CONFIG.AI_ENDPOINT) {
+    if (CONFIG.AI_ENDPOINT && !viaChip && !pareceDadoPessoal(texto)) {
       S.ocupado = true;
       var t = el("div", { className: "mpc-typing", "aria-label": "O assistente está digitando" }, "<span></span><span></span><span></span>");
       limparChips(); log.appendChild(t); rolar();
       var ia = await perguntarIA(texto);
       t.remove(); S.ocupado = false;
-      if (ia) { msgBot(ia.reply); chips(ia.suggestions || local.sugestoes || ["Agendar contato", "Falar no WhatsApp"]); return; }
+      if (ia) {
+        msgBot(ia.reply);
+        S.hia.push({ role: "user", text: texto }, { role: "assistant", text: ia.reply });
+        chips(ia.suggestions || local.sugestoes || ["Agendar contato", "Falar no WhatsApp"]); return;
+      }
     }
     await falar(local.texto, local.sugestoes && local.sugestoes.length ? local.sugestoes : ["Agendar contato", "Falar no WhatsApp"]);
+    S.hia.push({ role: "user", text: texto }, { role: "assistant", text: local.texto });
   }
 
   function aoEscolherChip(valor, rotulo) {
@@ -206,7 +217,7 @@
     if (v === "__ics") return baixarICS();
     if (v === "__menu") { msgUser(rotulo); return falar("Claro! Sobre o que mais você quer saber?", SUGESTOES_INICIAIS); }
     msgUser(rotulo);
-    responderPergunta(v);
+    responderPergunta(v, true); /* botões de pergunta pronta: resposta local, sem IA */
   }
 
   var SUGESTOES_INICIAIS = ["Como funciona a telefonia IA?", "Site com agendamento online", "Quais recursos?", "Quanto custa?", "Teste grátis", "Agendar contato",
@@ -441,7 +452,7 @@
     launcher.focus();
   }
   function recomecar() {
-    log.innerHTML = ""; S.historico = []; S.temas = []; S.ultimaPergunta = ""; S.fluxo = null; S.ultimoAgendamento = null;
+    log.innerHTML = ""; S.historico = []; S.hia = []; S.temas = []; S.ultimaPergunta = ""; S.fluxo = null; S.ultimoAgendamento = null;
     configurarInput(""); erro(""); saudar(); input.focus();
   }
 
