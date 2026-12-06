@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A Med Prime desenvolve software de gestão para clínicas de médio e grande porte, com bot de telefone integrado à agenda, prontuário, fila, exames, laudos digitais e faturamento. Sistema já em funcionamento, com ambiente de teste sem custo.">
+  <meta name="description" content="A Med Prime desenvolve software de gestão para clínicas de médio e grande porte, com bot de telefone integrado à agenda, WhatsApp oficial da Meta e controle de ligações no sistema, prontuário, fila, exames, laudos digitais e faturamento. Sistema já em funcionamento, com ambiente de teste sem custo.">
   <title>Med Prime — Gestão para clínicas com telefonia por IA</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E7A72'/%3E%3Crect x='14' y='7' width='4' height='18' rx='1' fill='white'/%3E%3Crect x='7' y='14' width='18' height='4' rx='1' fill='white'/%3E%3Crect x='7' y='14' width='18' height='4' rx='1' fill='%23C67A2E' fill-opacity='0.95'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/chat.css?v=3">
+  <link rel="stylesheet" href="assets/chat.css?v=4">
   <style>
     :root {
       --blue: #0E7A72;
@@ -73,10 +73,13 @@
     .brand-name span { color: var(--blue); }
     .brand-sub { display: block; font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
 
-    .nav { display: flex; align-items: center; gap: 4px; }
+    .nav { display: flex; align-items: center; gap: 2px; }
+    .nav .btn-header { white-space: nowrap; margin-left: 6px; }
+    .nav a.btn-primary, .nav a.btn-primary:hover { color: #fff; }
+    .brand-name { white-space: nowrap; }
     .nav a {
       color: var(--ink-2); font-size: 14px; font-weight: 600;
-      padding: 8px 12px; border-radius: 8px; text-decoration: none;
+      padding: 8px 10px; border-radius: 8px; text-decoration: none; white-space: nowrap;
     }
     .nav a:hover { background: var(--blue-mist); color: var(--blue-ink); text-decoration: none; }
     .btn {
@@ -277,6 +280,33 @@
     }
     .phone-extra p { color: var(--ink-2); font-size: 14.5px; margin: 0; }
 
+
+    /* Central de atendimento */
+    .atend { background: var(--bg-alt); }
+    .atend-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; }
+    .atend-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 26px; box-shadow: var(--shadow); }
+    .atend-card .ico { width: 44px; height: 44px; border-radius: 12px; background: var(--blue-mist); color: var(--blue); display: grid; place-items: center; }
+    .atend-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .atend-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .atend-lead { color: var(--ink-2); font-size: 14.5px; margin-bottom: 18px; }
+    .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; white-space: nowrap; }
+    .tag-live { background: #E3F6EB; color: #1B6B3A; }
+    .tag-soon { background: #FFF3D6; color: #8A5A00; }
+    .tag-soon::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+    .atend-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 13px; }
+    .atend-list li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; }
+    .atend-list .ck { width: 24px; height: 24px; border-radius: 7px; background: var(--blue); color: #fff; display: grid; place-items: center; }
+    .atend-list b { display: block; color: var(--ink); font-size: 14.5px; margin-bottom: 1px; }
+    .atend-list span:not(.ck) { color: var(--ink-2); font-size: 13.5px; }
+    .atend-soon { border-style: dashed; border-color: var(--red); background: linear-gradient(180deg, #FFFBF3, #fff 60%); }
+    .atend-soon .atend-list .ck { background: var(--red); }
+    .atend-note { margin: 18px 0 0; font-size: 13px; font-weight: 600; color: #8A5A00; }
+    .atend-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .atend-price { font-size: 13.5px; color: var(--muted); margin: 14px 0 0; }
+    .mod .soon-tag { display: inline-block; margin-left: 8px; vertical-align: middle; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: #FFF3D6; color: #8A5A00; }
+    @media (max-width: 1080px) { .atend-grid { grid-template-columns: 1fr 1fr; } .atend-soon { grid-column: 1 / -1; } }
+    @media (max-width: 720px) { .atend-grid { grid-template-columns: 1fr; } .atend-card { padding: 22px; } }
+
     /* Audience */
     .audience { background: var(--paper); }
     .aud-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -418,6 +448,8 @@
     @media (max-width: 620px) { .site-card { padding: 22px; gap: 28px; } }
 
     /* Mobile nav */
+    @media (min-width: 921px) and (max-width: 1240px) { .brand-sub { display: none; } .nav a { padding: 8px 8px; font-size: 13.5px; } }
+    @media (min-width: 921px) and (max-width: 1100px) { .nav a[href="#teste"], .nav a[href="#em-uso"] { display: none; } }
     @media (max-width: 920px) {
       .hero-grid, .cta-grid, .inuse-card, .phone-extras, .problem-grid, .trial-card { grid-template-columns: 1fr; }
       .mod-grid, .aud-grid { grid-template-columns: 1fr 1fr; }
@@ -469,6 +501,7 @@
         <a href="#modulos">Módulos</a>
         <a href="#site">Site da clínica</a>
         <a href="#telefonia">Telefonia</a>
+        <a href="#atendimento">Atendimento</a>
         <a href="#em-uso">Em uso</a>
         <a href="#faq">Perguntas</a>
         <a class="btn btn-primary btn-header" data-whatsapp-teste href="#contato">Solicitar ambiente de teste grátis</a>
@@ -483,7 +516,7 @@
           <div class="hero-badge" role="status"><i aria-hidden="true"></i> Ambiente de teste sem custo</div>
           <div class="eyebrow">Software de gestão para clínicas</div>
           <h1>Gestão completa da clínica, com bot de telefone na agenda.</h1>
-          <p class="lead">A Med Prime desenvolveu um sistema que reúne cadastro de pacientes, fila de atendimento, exames e laudos digitais assinados — e um bot de telefone que atende as ligações e pode fazer o pré-agendamento direto no sistema. Já está em funcionamento em operação real, não é um protótipo.</p>
+          <p class="lead">A Med Prime desenvolveu um sistema que reúne cadastro de pacientes, fila de atendimento, exames e laudos digitais assinados — e um bot de telefone que atende as ligações e pode fazer o pré-agendamento direto no sistema. O WhatsApp oficial da Meta e o controle das ligações também ficam dentro do sistema. Já está em funcionamento em operação real, não é um protótipo.</p>
           <div class="hero-actions">
             <a class="btn btn-light" data-whatsapp-teste href="#contato">Solicitar ambiente de teste grátis</a>
             <a class="btn btn-ghost" href="#contato">Agendar demonstração</a>
@@ -533,7 +566,7 @@
           <div>
             <div class="sec-kicker">Ambiente de teste sem custo</div>
             <h2 class="sec-title">Teste o sistema que já está em funcionamento, sem custo.</h2>
-            <p class="sec-lead">A clínica pode solicitar um ambiente de teste para conhecer o software na prática — agenda, fila, prontuário, exames, laudos, caixa e telefonia. É o mesmo sistema já em operação real, não um protótipo, e não há cobrança para esse ambiente.</p>
+            <p class="sec-lead">A clínica pode solicitar um ambiente de teste para conhecer o software na prática — agenda, fila, prontuário, exames, laudos, caixa, telefonia, WhatsApp e controle de ligações. É o mesmo sistema já em operação real, não um protótipo, e não há cobrança para esse ambiente.</p>
           </div>
           <div class="trial-actions">
             <a class="btn btn-primary" data-whatsapp-teste href="#contato">Solicitar ambiente de teste grátis</a>
@@ -580,7 +613,7 @@
         <div class="section-head">
           <div class="sec-kicker">Módulos de gestão</div>
           <h2 class="sec-title">Tudo o que a operação usa no dia a dia, no mesmo lugar.</h2>
-          <p class="sec-lead">Os módulos abaixo existem no sistema em operação. A demonstração mostra cada tela no contexto da sua clínica.</p>
+          <p class="sec-lead">Os módulos abaixo existem no sistema em operação, exceto o que estiver marcado como “Em breve”. A demonstração mostra cada tela no contexto da sua clínica.</p>
         </div>
         <div class="mod-grid">
           <article class="mod">
@@ -650,13 +683,28 @@
           </article>
           <article class="mod">
             <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-            <h3>Atendimento por WhatsApp</h3>
-            <p>Atendimento por WhatsApp com o paciente, no mesmo software da gestão e da telefonia.</p>
+            <h3>WhatsApp oficial da Meta no sistema</h3>
+            <p>Conversas com o paciente pela API oficial da Meta, dentro do Med Prime: ligadas à ficha do paciente e atendidas em equipe. <a href="#atendimento">Ver como funciona</a>.</p>
+          </article>
+          <article class="mod">
+            <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.22a2 2 0 0 1 2.11-.45c.84.31 1.72.53 2.62.65A2 2 0 0 1 22 16.92z"/></svg></div>
+            <h3>Controle das ligações</h3>
+            <p>Histórico das ligações da telefonia com IA, com transcrição, fila de retornos, vínculo com o paciente e o agendamento, e dashboard. <a href="#atendimento">Ver como funciona</a>.</p>
+          </article>
+          <article class="mod">
+            <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg></div>
+            <h3>Tickets de pendências <span class="soon-tag">Em breve</span></h3>
+            <p>Controle de pendências com pacientes e da parte interna: abertura, responsável, status, prazo e histórico. <a href="#atendimento">Saiba mais</a>.</p>
           </article>
           <article class="mod">
             <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
             <h3>Site da clínica integrado</h3>
             <p>Site com agendamento online na agenda real e assistente de IA que abre a ficha do paciente antes da consulta. <a href="#site">Ver como funciona</a>.</p>
+          </article>
+          <article class="mod">
+            <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-9"/></svg></div>
+            <h3>Indicadores do atendimento</h3>
+            <p>Painel do supervisor no WhatsApp e dashboard das ligações: volume, tempo de espera, motivos, resultados e metas diárias da equipe.</p>
           </article>
           <article class="mod mod-cta">
             <div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></div>
@@ -746,6 +794,61 @@
       </div>
     </section>
 
+    <section class="atend" id="atendimento">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="sec-kicker">Central de atendimento no sistema</div>
+          <h2 class="sec-title">WhatsApp, ligações e pendências no mesmo sistema, ligados ao paciente.</h2>
+          <p class="sec-lead">Em vez de conversas no celular de alguém, ligações perdidas e pendências no papel, a equipe atende, retorna e acompanha tudo dentro do Med Prime, com o histórico na ficha do paciente.</p>
+        </div>
+        <div class="atend-grid">
+          <article class="atend-card">
+            <div class="atend-top"><div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><span class="tag tag-live">Já disponível</span></div>
+            <h3>WhatsApp oficial da Meta, dentro do sistema</h3>
+            <p class="atend-lead">Integração com a API oficial da Meta (WhatsApp Business Platform): a equipe conversa com o paciente sem sair do Med Prime.</p>
+            <ul class="atend-list">
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Conversas no sistema, em tempo real</b><span>Mensagens enviadas e recebidas dentro do Med Prime, com envio de imagens e documentos.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Vinculada ao cadastro do paciente</b><span>A conversa é ligada à ficha do paciente, encontrada por nome, prontuário, CPF ou telefone.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Atendimento em equipe</b><span>Fila de conversas aguardando, as minhas e todas. O atendente assume, transfere para um colega, devolve para a fila e finaliza com observação.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Respostas prontas e modelos aprovados</b><span>Atalhos de resposta pronta, mensagem de despedida e modelos de mensagem aprovados pela Meta para retomar o contato com o paciente.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Assistente de IA e transferência</b><span>O assistente de IA pode atender primeiro. Quando a conversa precisa de uma pessoa, ela entra na fila e, ao assumir, o atendente responde no lugar da IA.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Painel do supervisor</b><span>Acompanhamento das conversas, do tempo de espera até a primeira resposta e da situação da conta do WhatsApp e dos modelos de mensagem.</span></div></li>
+            </ul>
+          </article>
+          <article class="atend-card">
+            <div class="atend-top"><div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.78.65 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.22a2 2 0 0 1 2.11-.45c.84.31 1.72.53 2.62.65A2 2 0 0 1 22 16.92z"/></svg></div><span class="tag tag-live">Já disponível</span></div>
+            <h3>Controle das ligações dentro do sistema</h3>
+            <p class="atend-lead">Cada ligação atendida pela telefonia com IA fica registrada no Med Prime, e a equipe controla o retorno ao paciente.</p>
+            <ul class="atend-list">
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Histórico de ligações</b><span>Lista de ligações com transcrição da conversa, gravação do áudio e filtros por período e situação.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Vinculada ao paciente e ao agendamento</b><span>A ligação é ligada ao cadastro encontrado pelo telefone e ao agendamento que saiu dela, ou ao que foi desmarcado.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Fila de retornos</b><span>Ligações que precisam de retorno entram numa fila. O atendente pega a ligação para si e, se precisar, solta de volta para a fila.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Resultado registrado</b><span>Cada retorno é anotado: agendou, ligou e não atendeu, aguardando no WhatsApp, resolvido sem agendar, desmarcou ou sem necessidade. Para encerrar, a equipe descreve o que aconteceu.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Limite de ligações abertas e metas</b><span>Limite de ligações abertas por atendente e meta diária de ligações encerradas.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Dashboard</b><span>Ligações por dia, horários de pico, motivos das ligações, resultados, tempo médio e retornos da equipe.</span></div></li>
+            </ul>
+          </article>
+          <article class="atend-card atend-soon">
+            <div class="atend-top"><div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M13 5v2M13 17v2M13 11v2"/></svg></div><span class="tag tag-soon">Em breve</span></div>
+            <h3>Sistema de tickets para pendências</h3>
+            <p class="atend-lead">Controle de pendências com pacientes e da parte interna da clínica, em um único lugar, sem depender de recado, planilha ou memória.</p>
+            <ul class="atend-list">
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Pendências com pacientes e internas</b><span>Um ticket para cada pendência: retorno a um paciente, guia, documento ou assunto da equipe e dos setores.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Abertura e responsável</b><span>Qualquer usuário abre o ticket e indica quem vai resolver.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Status e prazo</b><span>Acompanhamento por situação, com prazo definido para cada pendência.</span></div></li>
+              <li><span class="ck" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Histórico completo</b><span>Tudo o que foi feito fica registrado no ticket, para consulta e auditoria.</span></div></li>
+            </ul>
+            <p class="atend-note">Em desenvolvimento: entra no sistema em breve.</p>
+          </article>
+        </div>
+        <div class="atend-actions">
+          <a class="btn btn-primary" href="https://wa.me/5511979760006?text=Ol%C3%A1%21%20Quero%20conhecer%20o%20WhatsApp%20integrado%2C%20o%20controle%20de%20liga%C3%A7%C3%B5es%20e%20os%20tickets%20do%20Med%20Prime." target="_blank" rel="noopener">Quero conhecer a central de atendimento</a>
+          <a class="btn btn-secondary" href="#contato">Agendar demonstração</a>
+        </div>
+        <p class="atend-price">Preço sob consulta pelo WhatsApp (11) 97976-0006.</p>
+      </div>
+    </section>
+
     <section class="audience" id="para-quem">
       <div class="wrap">
         <div class="section-head">
@@ -823,6 +926,18 @@
           <details>
             <summary>A telefonia com IA atende em que horário?</summary>
             <div class="faq-a"><p>A telefonia com inteligência artificial atende 24 horas, todos os dias.</p></div>
+          </details>
+          <details>
+            <summary>O WhatsApp é integrado ao sistema?</summary>
+            <div class="faq-a"><p>Sim. O Med Prime usa a API oficial da Meta (WhatsApp Business Platform): a equipe envia e recebe mensagens dentro do sistema, com a conversa ligada à ficha do paciente e atendimento em equipe, com transferência entre atendentes. <a href="#atendimento">Veja a central de atendimento</a>.</p></div>
+          </details>
+          <details>
+            <summary>Dá para controlar as ligações dentro do sistema?</summary>
+            <div class="faq-a"><p>Sim. As ligações atendidas pela telefonia com IA ficam registradas no Med Prime, com transcrição, vínculo com o paciente e o agendamento, fila de retornos para a equipe e dashboard.</p></div>
+          </details>
+          <details>
+            <summary>Existe um sistema de tickets para pendências?</summary>
+            <div class="faq-a"><p>Está em desenvolvimento e chega em breve: tickets para pendências com pacientes e para a parte interna da clínica, com responsável, status, prazo e histórico.</p></div>
           </details>
           <details>
             <summary>Dá para usar em mais de uma unidade?</summary>
@@ -1019,7 +1134,7 @@
       if (ano) ano.textContent = String(new Date().getFullYear());
     })();
   </script>
-  <script src="assets/chat-engine.js?v=4" defer></script>
-  <script src="assets/chat.js?v=3" defer></script>
+  <script src="assets/chat-engine.js?v=5" defer></script>
+  <script src="assets/chat.js?v=4" defer></script>
 </body>
 </html>
