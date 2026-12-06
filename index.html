@@ -6,7 +6,8 @@
   <meta name="description" content="A Med Prime desenvolve software de gestão para clínicas de médio e grande porte, com bot de telefone integrado à agenda, WhatsApp oficial da Meta e controle de ligações no sistema, prontuário, fila, exames, laudos digitais e faturamento. Sistema já em funcionamento, com ambiente de teste sem custo.">
   <title>Med Prime — Gestão para clínicas com telefonia por IA</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E7A72'/%3E%3Crect x='14' y='7' width='4' height='18' rx='1' fill='white'/%3E%3Crect x='7' y='14' width='18' height='4' rx='1' fill='white'/%3E%3Crect x='7' y='14' width='18' height='4' rx='1' fill='%23C67A2E' fill-opacity='0.95'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/chat.css?v=4">
+  <link rel="stylesheet" href="assets/chat.css?v=5">
+  <link rel="stylesheet" href="assets/gallery.css?v=2">
   <style>
     :root {
       --blue: #0E7A72;
@@ -499,6 +500,7 @@
       <nav class="nav" id="menu">
         <a href="#teste">Teste grátis</a>
         <a href="#modulos">Módulos</a>
+        <a href="#sistema">Sistema</a>
         <a href="#site">Site da clínica</a>
         <a href="#telefonia">Telefonia</a>
         <a href="#atendimento">Atendimento</a>
@@ -725,6 +727,179 @@
       </div>
     </section>
 
+    <section class="shots" id="sistema" aria-labelledby="sistema-titulo">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="sec-kicker">Veja o sistema por dentro</div>
+          <h2 class="sec-title" id="sistema-titulo">Telas reais do Med Prime em funcionamento.</h2>
+          <p class="sec-lead">Atendimento por WhatsApp, controle das ligações, agenda, filas, caixa e ficha do paciente. Escolha uma função e clique na imagem para ampliar.</p>
+        </div>
+        <div class="shots-tabs" role="tablist" aria-label="Funções do sistema">
+          <button class="shots-tab" role="tab" type="button" id="tab-whatsapp-conversas" aria-controls="shot-whatsapp-conversas" aria-selected="true">WhatsApp</button>
+          <button class="shots-tab" role="tab" type="button" id="tab-whatsapp-painel" aria-controls="shot-whatsapp-painel" aria-selected="false" tabindex="-1">Indicadores</button>
+          <button class="shots-tab" role="tab" type="button" id="tab-ligacoes-historico" aria-controls="shot-ligacoes-historico" aria-selected="false" tabindex="-1">Ligações</button>
+          <button class="shots-tab" role="tab" type="button" id="tab-ligacoes-dashboard" aria-controls="shot-ligacoes-dashboard" aria-selected="false" tabindex="-1">Dashboard</button>
+          <button class="shots-tab" role="tab" type="button" id="tab-agenda-dia" aria-controls="shot-agenda-dia" aria-selected="false" tabindex="-1">Agenda do dia</button>
+          <button class="shots-tab" role="tab" type="button" id="tab-agenda-calendario" aria-controls="shot-agenda-calendario" aria-selected="false" tabindex="-1">Agendas</button>
+          <button class="shots-tab" role="tab" type="button" id="tab-painel-filas" aria-controls="shot-painel-filas" aria-selected="false" tabindex="-1">Painel de filas</button>
+          <button class="shots-tab" role="tab" type="button" id="tab-caixa-historico" aria-controls="shot-caixa-historico" aria-selected="false" tabindex="-1">Caixa</button>
+          <button class="shots-tab" role="tab" type="button" id="tab-pacientes" aria-controls="shot-pacientes" aria-selected="false" tabindex="-1">Pacientes</button>
+          <button class="shots-tab" role="tab" type="button" id="tab-ficha-paciente" aria-controls="shot-ficha-paciente" aria-selected="false" tabindex="-1">Ficha do paciente</button>
+          <button class="shots-tab" role="tab" type="button" id="tab-parceiros" aria-controls="shot-parceiros" aria-selected="false" tabindex="-1">Parceiros</button>
+        </div>
+        <div class="shots-stage">
+          <figure class="shot-panel" role="tabpanel" id="shot-whatsapp-conversas" aria-labelledby="tab-whatsapp-conversas" data-shot="whatsapp-conversas">
+            <div class="browser">
+              <div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-title">Med Prime · Atendimento por WhatsApp</span></div>
+              <button type="button" class="shot-open" data-open-shot="whatsapp-conversas" data-full="assets/prints/whatsapp-conversas.webp" aria-label="Ampliar imagem: Conversas do WhatsApp">
+                <img src="assets/prints/whatsapp-conversas.webp" srcset="assets/prints/whatsapp-conversas-sm.webp 900w, assets/prints/whatsapp-conversas.webp 1600w" sizes="(max-width: 1200px) 94vw, 1120px" width="1600" height="893" alt="Tela do Med Prime: conversas do whatsapp. Dados de pacientes ocultados." loading="lazy" decoding="async">
+                <span class="shot-zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Ampliar</span>
+              </button>
+            </div>
+            <figcaption class="shot-cap">
+              <div><h3>Conversas do WhatsApp</h3><p>Conversas pela API oficial da Meta dentro do sistema: filas Aguardando, Minhas e Todas, histórico, respostas prontas e nova conversa, com atendimento em equipe.</p></div>
+              <div class="shot-nav"><button type="button" data-shot-step="-1" aria-label="Tela anterior">&#8249;</button><button type="button" data-shot-step="1" aria-label="Próxima tela">&#8250;</button></div>
+            </figcaption>
+          </figure>
+          <figure class="shot-panel" role="tabpanel" id="shot-whatsapp-painel" aria-labelledby="tab-whatsapp-painel" data-shot="whatsapp-painel" hidden>
+            <div class="browser">
+              <div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-title">Med Prime · Indicadores do WhatsApp</span></div>
+              <button type="button" class="shot-open" data-open-shot="whatsapp-painel" data-full="assets/prints/whatsapp-painel.webp" aria-label="Ampliar imagem: Indicadores do atendimento">
+                <img src="assets/prints/whatsapp-painel.webp" srcset="assets/prints/whatsapp-painel-sm.webp 900w, assets/prints/whatsapp-painel.webp 1600w" sizes="(max-width: 1200px) 94vw, 1120px" width="1600" height="275" alt="Tela do Med Prime: indicadores do atendimento. Dados de pacientes ocultados." loading="lazy" decoding="async">
+                <span class="shot-zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Ampliar</span>
+              </button>
+            </div>
+            <figcaption class="shot-cap">
+              <div><h3>Indicadores do atendimento</h3><p>Painel do atendimento: aguardando agora, em atendimento, conversas no período, espera até a 1ª resposta e produção por atendente.</p></div>
+              <div class="shot-nav"><button type="button" data-shot-step="-1" aria-label="Tela anterior">&#8249;</button><button type="button" data-shot-step="1" aria-label="Próxima tela">&#8250;</button></div>
+            </figcaption>
+          </figure>
+          <figure class="shot-panel" role="tabpanel" id="shot-ligacoes-historico" aria-labelledby="tab-ligacoes-historico" data-shot="ligacoes-historico" hidden>
+            <div class="browser">
+              <div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-title">Med Prime · Ligações</span></div>
+              <button type="button" class="shot-open" data-open-shot="ligacoes-historico" data-full="assets/prints/ligacoes-historico.webp" aria-label="Ampliar imagem: Controle das ligações do bot">
+                <img src="assets/prints/ligacoes-historico.webp" srcset="assets/prints/ligacoes-historico-sm.webp 900w, assets/prints/ligacoes-historico.webp 1600w" sizes="(max-width: 1200px) 94vw, 1120px" width="1600" height="893" alt="Tela do Med Prime: controle das ligações do bot. Dados de pacientes ocultados." loading="lazy" decoding="async">
+                <span class="shot-zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Ampliar</span>
+              </button>
+            </div>
+            <figcaption class="shot-cap">
+              <div><h3>Controle das ligações do bot</h3><p>Histórico das ligações atendidas pelo bot: quando, telefone, paciente, resumo, resultado, retorno e quem está com a ligação, com ações para pegar e abrir.</p></div>
+              <div class="shot-nav"><button type="button" data-shot-step="-1" aria-label="Tela anterior">&#8249;</button><button type="button" data-shot-step="1" aria-label="Próxima tela">&#8250;</button></div>
+            </figcaption>
+          </figure>
+          <figure class="shot-panel" role="tabpanel" id="shot-ligacoes-dashboard" aria-labelledby="tab-ligacoes-dashboard" data-shot="ligacoes-dashboard" hidden>
+            <div class="browser">
+              <div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-title">Med Prime · Dashboard de ligações</span></div>
+              <button type="button" class="shot-open" data-open-shot="ligacoes-dashboard" data-full="assets/prints/ligacoes-dashboard.webp" aria-label="Ampliar imagem: Dashboard das ligações">
+                <img src="assets/prints/ligacoes-dashboard.webp" srcset="assets/prints/ligacoes-dashboard-sm.webp 900w, assets/prints/ligacoes-dashboard.webp 1600w" sizes="(max-width: 1200px) 94vw, 1120px" width="1600" height="893" alt="Tela do Med Prime: dashboard das ligações. Dados de pacientes ocultados." loading="lazy" decoding="async">
+                <span class="shot-zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Ampliar</span>
+              </button>
+            </div>
+            <figcaption class="shot-cap">
+              <div><h3>Dashboard das ligações</h3><p>Metas do dia, percentual que agendou, desmarcações, duração média, retornos pendentes, tempo até o retorno e ligações por dia.</p></div>
+              <div class="shot-nav"><button type="button" data-shot-step="-1" aria-label="Tela anterior">&#8249;</button><button type="button" data-shot-step="1" aria-label="Próxima tela">&#8250;</button></div>
+            </figcaption>
+          </figure>
+          <figure class="shot-panel" role="tabpanel" id="shot-agenda-dia" aria-labelledby="tab-agenda-dia" data-shot="agenda-dia" hidden>
+            <div class="browser">
+              <div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-title">Med Prime · Agendas</span></div>
+              <button type="button" class="shot-open" data-open-shot="agenda-dia" data-full="assets/prints/agenda-dia.webp" aria-label="Ampliar imagem: Agenda do dia">
+                <img src="assets/prints/agenda-dia.webp" srcset="assets/prints/agenda-dia-sm.webp 900w, assets/prints/agenda-dia.webp 1600w" sizes="(max-width: 1200px) 94vw, 1120px" width="1600" height="893" alt="Tela do Med Prime: agenda do dia. Dados de pacientes ocultados." loading="lazy" decoding="async">
+                <span class="shot-zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Ampliar</span>
+              </button>
+            </div>
+            <figcaption class="shot-cap">
+              <div><h3>Agenda do dia</h3><p>Horários do dia com paciente, convênio ou particular, retorno, origem do agendamento (bot) e situação, ao lado do calendário do mês com o total por dia.</p></div>
+              <div class="shot-nav"><button type="button" data-shot-step="-1" aria-label="Tela anterior">&#8249;</button><button type="button" data-shot-step="1" aria-label="Próxima tela">&#8250;</button></div>
+            </figcaption>
+          </figure>
+          <figure class="shot-panel" role="tabpanel" id="shot-agenda-calendario" aria-labelledby="tab-agenda-calendario" data-shot="agenda-calendario" hidden>
+            <div class="browser">
+              <div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-title">Med Prime · Agendas</span></div>
+              <button type="button" class="shot-open" data-open-shot="agenda-calendario" data-full="assets/prints/agenda-calendario.webp" aria-label="Ampliar imagem: Escolha da agenda">
+                <img src="assets/prints/agenda-calendario.webp" srcset="assets/prints/agenda-calendario-sm.webp 900w, assets/prints/agenda-calendario.webp 1600w" sizes="(max-width: 1200px) 94vw, 1120px" width="1600" height="893" alt="Tela do Med Prime: escolha da agenda. Dados de pacientes ocultados." loading="lazy" decoding="async">
+                <span class="shot-zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Ampliar</span>
+              </button>
+            </div>
+            <figcaption class="shot-cap">
+              <div><h3>Escolha da agenda</h3><p>Seleção de médico ou exame e da unidade, busca de paciente, marcação de paciente sem cadastro e calendário mensal com feriados.</p></div>
+              <div class="shot-nav"><button type="button" data-shot-step="-1" aria-label="Tela anterior">&#8249;</button><button type="button" data-shot-step="1" aria-label="Próxima tela">&#8250;</button></div>
+            </figcaption>
+          </figure>
+          <figure class="shot-panel" role="tabpanel" id="shot-painel-filas" aria-labelledby="tab-painel-filas" data-shot="painel-filas" hidden>
+            <div class="browser">
+              <div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-title">Med Prime · Painel de filas</span></div>
+              <button type="button" class="shot-open" data-open-shot="painel-filas" data-full="assets/prints/painel-filas.webp" aria-label="Ampliar imagem: Painel de filas">
+                <img src="assets/prints/painel-filas.webp" srcset="assets/prints/painel-filas-sm.webp 900w, assets/prints/painel-filas.webp 1600w" sizes="(max-width: 1200px) 94vw, 1120px" width="1600" height="893" alt="Tela do Med Prime: painel de filas. Dados de pacientes ocultados." loading="lazy" decoding="async">
+                <span class="shot-zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Ampliar</span>
+              </button>
+            </div>
+            <figcaption class="shot-cap">
+              <div><h3>Painel de filas</h3><p>Filas da unidade (recepção, caixa e salas), guichês e caixas livres ou em atendimento, com opção de mover a senha entre filas.</p></div>
+              <div class="shot-nav"><button type="button" data-shot-step="-1" aria-label="Tela anterior">&#8249;</button><button type="button" data-shot-step="1" aria-label="Próxima tela">&#8250;</button></div>
+            </figcaption>
+          </figure>
+          <figure class="shot-panel" role="tabpanel" id="shot-caixa-historico" aria-labelledby="tab-caixa-historico" data-shot="caixa-historico" hidden>
+            <div class="browser">
+              <div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-title">Med Prime · Histórico de caixa</span></div>
+              <button type="button" class="shot-open" data-open-shot="caixa-historico" data-full="assets/prints/caixa-historico.webp" aria-label="Ampliar imagem: Histórico de caixa">
+                <img src="assets/prints/caixa-historico.webp" srcset="assets/prints/caixa-historico-sm.webp 900w, assets/prints/caixa-historico.webp 1600w" sizes="(max-width: 1200px) 94vw, 1120px" width="1600" height="893" alt="Tela do Med Prime: histórico de caixa. Dados de pacientes ocultados." loading="lazy" decoding="async">
+                <span class="shot-zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Ampliar</span>
+              </button>
+            </div>
+            <figcaption class="shot-cap">
+              <div><h3>Histórico de caixa</h3><p>Fechamentos de caixa por período, caixa e operador, com fundo inicial, dinheiro, total, esperado na gaveta, declarado e diferença, mais impressão do resumo.</p></div>
+              <div class="shot-nav"><button type="button" data-shot-step="-1" aria-label="Tela anterior">&#8249;</button><button type="button" data-shot-step="1" aria-label="Próxima tela">&#8250;</button></div>
+            </figcaption>
+          </figure>
+          <figure class="shot-panel" role="tabpanel" id="shot-pacientes" aria-labelledby="tab-pacientes" data-shot="pacientes" hidden>
+            <div class="browser">
+              <div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-title">Med Prime · Pacientes</span></div>
+              <button type="button" class="shot-open" data-open-shot="pacientes" data-full="assets/prints/pacientes.webp" aria-label="Ampliar imagem: Cadastro de pacientes">
+                <img src="assets/prints/pacientes.webp" srcset="assets/prints/pacientes-sm.webp 900w, assets/prints/pacientes.webp 1600w" sizes="(max-width: 1200px) 94vw, 1120px" width="1600" height="893" alt="Tela do Med Prime: cadastro de pacientes. Dados de pacientes ocultados." loading="lazy" decoding="async">
+                <span class="shot-zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Ampliar</span>
+              </button>
+            </div>
+            <figcaption class="shot-cap">
+              <div><h3>Cadastro de pacientes</h3><p>Listagem com busca por nome, CPF ou prontuário e filtros por sexo, idade e convênio, além do cadastro de novo paciente.</p></div>
+              <div class="shot-nav"><button type="button" data-shot-step="-1" aria-label="Tela anterior">&#8249;</button><button type="button" data-shot-step="1" aria-label="Próxima tela">&#8250;</button></div>
+            </figcaption>
+          </figure>
+          <figure class="shot-panel" role="tabpanel" id="shot-ficha-paciente" aria-labelledby="tab-ficha-paciente" data-shot="ficha-paciente" hidden>
+            <div class="browser">
+              <div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-title">Med Prime · Ficha do paciente</span></div>
+              <button type="button" class="shot-open" data-open-shot="ficha-paciente" data-full="assets/prints/ficha-paciente.webp" aria-label="Ampliar imagem: Ficha do paciente">
+                <img src="assets/prints/ficha-paciente.webp" srcset="assets/prints/ficha-paciente-sm.webp 900w, assets/prints/ficha-paciente.webp 1600w" sizes="(max-width: 1200px) 94vw, 1120px" width="1600" height="777" alt="Tela do Med Prime: ficha do paciente. Dados de pacientes ocultados." loading="lazy" decoding="async">
+                <span class="shot-zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Ampliar</span>
+              </button>
+            </div>
+            <figcaption class="shot-cap">
+              <div><h3>Ficha do paciente</h3><p>Dados pessoais, contatos e endereços, com abas de prontuário, documentos, guias e pedidos, financeiro, visitas e observações; inclui mesclar cadastros duplicados.</p></div>
+              <div class="shot-nav"><button type="button" data-shot-step="-1" aria-label="Tela anterior">&#8249;</button><button type="button" data-shot-step="1" aria-label="Próxima tela">&#8250;</button></div>
+            </figcaption>
+          </figure>
+          <figure class="shot-panel" role="tabpanel" id="shot-parceiros" aria-labelledby="tab-parceiros" data-shot="parceiros" hidden>
+            <div class="browser">
+              <div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-title">Med Prime · Parceiros</span></div>
+              <button type="button" class="shot-open" data-open-shot="parceiros" data-full="assets/prints/parceiros.webp" aria-label="Ampliar imagem: Parceiros">
+                <img src="assets/prints/parceiros.webp" srcset="assets/prints/parceiros-sm.webp 900w, assets/prints/parceiros.webp 1600w" sizes="(max-width: 1200px) 94vw, 1120px" width="1600" height="358" alt="Tela do Med Prime: parceiros. Dados de pacientes ocultados." loading="lazy" decoding="async">
+                <span class="shot-zoom" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>Ampliar</span>
+              </button>
+            </div>
+            <figcaption class="shot-cap">
+              <div><h3>Parceiros</h3><p>Cadastro e relatório de empresas externas que marcam e lançam conta no sistema, com convênio e agendas liberadas.</p></div>
+              <div class="shot-nav"><button type="button" data-shot-step="-1" aria-label="Tela anterior">&#8249;</button><button type="button" data-shot-step="1" aria-label="Próxima tela">&#8250;</button></div>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="shots-lgpd"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg><span>Imagens do sistema em funcionamento; dados de pacientes e da equipe ocultados (LGPD).</span></p>
+        <div class="shots-cta">
+          <a class="btn btn-light" data-whatsapp-teste href="#contato">Solicitar ambiente de teste grátis</a>
+          <a class="btn btn-ghost" href="#contato">Agendar demonstração</a>
+        </div>
+      </div>
+    </section>
+
     <section class="site" id="site">
       <div class="wrap">
         <div class="site-card">
@@ -851,6 +1026,19 @@
             <p class="atend-note">Em desenvolvimento: entra no sistema em breve.</p>
           </article>
         </div>
+        <div class="atend-shots">
+          <figure class="atend-shot">
+            <div class="browser"><div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-title">Med Prime · WhatsApp</span></div>
+              <button type="button" class="shot-open" data-open-shot="whatsapp-conversas" aria-label="Ampliar imagem: conversas do WhatsApp"><img src="assets/prints/whatsapp-conversas-sm.webp" width="900" height="502" alt="Tela do Med Prime com a fila de conversas do WhatsApp. Dados de pacientes ocultados." loading="lazy" decoding="async"></button></div>
+            <figcaption><b>WhatsApp no sistema:</b> fila de conversas aguardando, minhas e todas.</figcaption>
+          </figure>
+          <figure class="atend-shot">
+            <div class="browser"><div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="browser-title">Med Prime · Ligações</span></div>
+              <button type="button" class="shot-open" data-open-shot="ligacoes-historico" aria-label="Ampliar imagem: controle das ligações"><img src="assets/prints/ligacoes-historico-sm.webp" width="900" height="502" alt="Tela do Med Prime com o histórico de ligações do bot e a fila de retornos. Dados de pacientes ocultados." loading="lazy" decoding="async"></button></div>
+            <figcaption><b>Controle das ligações:</b> histórico, resultado e fila de retornos. <a href="#sistema">Ver mais telas</a>.</figcaption>
+          </figure>
+        </div>
+        <p class="atend-note-lgpd">Imagens do sistema em funcionamento; dados de pacientes ocultados (LGPD).</p>
         <div class="atend-actions">
           <a class="btn btn-primary" href="https://wa.me/5511979760006?text=Ol%C3%A1%21%20Quero%20conhecer%20o%20WhatsApp%20integrado%2C%20o%20controle%20de%20liga%C3%A7%C3%B5es%20e%20os%20tickets%20do%20Med%20Prime." target="_blank" rel="noopener">Quero conhecer a central de atendimento</a>
           <a class="btn btn-secondary" href="#contato">Agendar demonstração</a>
@@ -1148,7 +1336,8 @@
       if (ano) ano.textContent = String(new Date().getFullYear());
     })();
   </script>
-  <script src="assets/chat-engine.js?v=6" defer></script>
-  <script src="assets/chat.js?v=5" defer></script>
+  <script src="assets/gallery.js?v=2" defer></script>
+  <script src="assets/chat-engine.js?v=7" defer></script>
+  <script src="assets/chat.js?v=6" defer></script>
 </body>
 </html>

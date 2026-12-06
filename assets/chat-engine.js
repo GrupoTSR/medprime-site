@@ -338,8 +338,15 @@
       sugestoes: ["Falar no WhatsApp", "Agendar contato"]
     },
     {
+      id: "ver_sistema", label: "Telas do sistema",
+      frases: ["ver o sistema", "ver as telas", "ver telas do sistema", "telas do sistema", "prints do sistema", "print do sistema", "imagens do sistema", "fotos do sistema", "capturas de tela", "screenshots", "como e o sistema por dentro", "sistema por dentro", "mostrar o sistema", "me mostra o sistema"],
+      chaves: ["print", "prints", "screenshot", "screenshots", "imagens", "capturas"],
+      resposta: "Sim. No site há a seção \"Veja o sistema por dentro\", com telas reais do Med Prime em funcionamento: WhatsApp, controle das ligações, dashboard, agenda, painel de filas, caixa, pacientes e ficha do paciente. É só clicar na imagem para ampliar. Os dados de pacientes aparecem ocultados (LGPD). Para ver ao vivo com a rotina da sua clínica, a equipe faz uma demonstração.",
+      sugestoes: ["Agendar contato", "Teste grátis", "Controle das ligações"]
+    },
+    {
       id: "demonstracao", label: "Demonstração",
-      frases: ["agendar demonstracao", "ver uma demonstracao", "apresentacao do sistema", "ver as telas"],
+      frases: ["agendar demonstracao", "ver uma demonstracao", "apresentacao do sistema"],
       chaves: ["demonstracao", "demo", "apresentacao", "apresentar", "telas", "tela"],
       resposta: "Na demonstração a equipe percorre os módulos com a rotina da sua clínica e mostra cada tela no seu contexto. Posso agendar agora: são só algumas perguntas rápidas e depois eu abro o WhatsApp com tudo preenchido.",
       sugestoes: ["Agendar contato", "Teste grátis"]
